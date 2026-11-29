@@ -179,6 +179,92 @@
     });
   }
 
+  // Lightbox: ver imagen del producto al presionarla
+  const productGrid = document.getElementById("productGrid");
+  if (productGrid) {
+    let lightbox = null;
+    let lastFocused = null;
+
+    const ensureLightbox = () => {
+      if (lightbox) return lightbox;
+      lightbox = document.createElement("div");
+      lightbox.className = "lightbox";
+      lightbox.setAttribute("role", "dialog");
+      lightbox.setAttribute("aria-modal", "true");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightbox.setAttribute("aria-label", "Vista ampliada del producto");
+      lightbox.innerHTML = `
+        <button class="lightbox-close" type="button" aria-label="Cerrar vista ampliada">✕</button>
+        <figure class="lightbox-figure">
+          <img class="lightbox-img" src="" alt="">
+          <figcaption class="lightbox-caption"></figcaption>
+        </figure>`;
+      document.body.appendChild(lightbox);
+
+      const closeBtn = lightbox.querySelector(".lightbox-close");
+      closeBtn.addEventListener("click", closeLightbox);
+      // cerrar al presionar fuera de la imagen
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      return lightbox;
+    };
+
+    const openLightbox = (img) => {
+      const lb = ensureLightbox();
+      const card = img.closest(".product-card");
+      const name = card ? (card.querySelector("h3")?.textContent || "").trim() : "";
+      const big = img.currentSrc || img.src;
+      const limg = lb.querySelector(".lightbox-img");
+      limg.src = big;
+      limg.alt = img.alt || name;
+      lb.querySelector(".lightbox-caption").textContent = name;
+      lastFocused = document.activeElement;
+      lb.classList.add("is-open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-open");
+      lb.querySelector(".lightbox-close").focus();
+    };
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-open");
+      const limg = lightbox.querySelector(".lightbox-img");
+      if (limg) limg.src = "";
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+    }
+
+    // accesible por teclado
+    productGrid.querySelectorAll(".product-media img").forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      const nm = (img.closest(".product-card")?.querySelector("h3")?.textContent || "").trim();
+      img.setAttribute("aria-label", nm ? `Ver imagen ampliada de ${nm}` : "Ver imagen ampliada");
+      if (!img.title) img.title = nm ? `Ver imagen de ${nm}` : "Ver imagen";
+    });
+
+    productGrid.addEventListener("click", (e) => {
+      const img = e.target.closest(".product-media img");
+      if (!img) return;
+      e.preventDefault();
+      openLightbox(img);
+    });
+
+    productGrid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const img = e.target.closest(".product-media img");
+      if (!img) return;
+      e.preventDefault();
+      openLightbox(img);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox && lightbox.classList.contains("is-open")) closeLightbox();
+    });
+  }
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
