@@ -4,7 +4,7 @@ Sitio estático listo para Vercel. No necesita build ni dependencias.
 
 ## Incluye
 
-- 54 productos con fotos reales de los catálogos oficiales (11 destacados + 43 filtrados).
+- 11 productos verificados con foto, nombre y precio de los catálogos oficiales.
 - Buscador y filtros combinables por categoría.
 - Catálogos completos incrustados: recorre las 4 guías oficiales página por página sin salir de la web.
 - Secciones de catálogos, cómo comprar, precios destacados y preguntas frecuentes.
