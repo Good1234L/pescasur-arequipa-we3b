@@ -23,22 +23,48 @@
     });
   }
 
-  // Filtros de productos
+  // Filtros y buscador de productos
   const filters = Array.from(document.querySelectorAll(".filter"));
   const products = Array.from(document.querySelectorAll(".product-card"));
+  const searchInput = document.getElementById("productSearch");
+  const resultCount = document.getElementById("resultCount");
+  const noResults = document.getElementById("noResults");
+  let currentFilter = "all";
+
+  function normalize(value) {
+    return (value || "").trim().toLocaleLowerCase("es");
+  }
+
+  function applyFilters() {
+    const term = normalize(searchInput ? searchInput.value : "");
+    let visible = 0;
+
+    products.forEach((card) => {
+      const categoryMatches = currentFilter === "all" || card.dataset.category === currentFilter;
+      const searchMatches = !term || normalize(card.textContent).includes(term) || normalize(card.dataset.product).includes(term);
+      const shouldShow = categoryMatches && searchMatches;
+
+      card.classList.toggle("is-hidden", !shouldShow);
+      card.setAttribute("aria-hidden", String(!shouldShow));
+      if (shouldShow) visible += 1;
+    });
+
+    if (resultCount) {
+      resultCount.textContent = visible === 1 ? "1 producto" : `${visible} productos`;
+    }
+    if (noResults) noResults.hidden = visible !== 0;
+  }
 
   function setFilter(value) {
+    currentFilter = value;
+
     filters.forEach((button) => {
       const isActive = button.dataset.filter === value;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-selected", String(isActive));
     });
 
-    products.forEach((card) => {
-      const shouldShow = value === "all" || card.dataset.category === value;
-      card.classList.toggle("is-hidden", !shouldShow);
-      card.setAttribute("aria-hidden", String(!shouldShow));
-    });
+    applyFilters();
   }
 
   filters.forEach((button) => {
@@ -48,6 +74,12 @@
   document.querySelectorAll("[data-category-link]").forEach((link) => {
     link.addEventListener("click", () => setFilter(link.dataset.categoryLink));
   });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+
+  applyFilters();
 
   // Animaciones de entrada
   const revealItems = Array.from(document.querySelectorAll(".reveal"));

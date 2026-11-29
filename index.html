@@ -37,8 +37,130 @@
     "areaServed": "Perú"
   }
   </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Productos Pescasur Arequipa",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Product",
+          "name": "Atarrayas originales",
+          "image": "assets/productos/atarrayas.png",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "PEN", "lowPrice": "100", "highPrice": "249" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Product",
+          "name": "Maletín de pesca",
+          "image": "assets/productos/maletin-pesca.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "89" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Product",
+          "name": "Caja señuelo moscas",
+          "image": "assets/productos/caja-moscas-100.png",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "PEN", "lowPrice": "68", "highPrice": "99" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Product",
+          "name": "Caja moscas 40 unidades",
+          "image": "assets/productos/caja-moscas-40.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "68" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "Product",
+          "name": "Señuelo vibrador con cuchara",
+          "image": "assets/productos/senuelo-vibrador.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "12" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "Product",
+          "name": "Señuelo para trucha",
+          "image": "assets/productos/senuelo-trucha.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "8" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "Product",
+          "name": "Señuelos para truchas",
+          "image": "assets/productos/senuelos-truchas-5.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "30" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "Product",
+          "name": "Paquete de mariposas 10 unidades",
+          "image": "assets/productos/paquete-mariposas-10.png",
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "PEN", "lowPrice": "30", "highPrice": "35" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "Product",
+          "name": "Paquete de mariposas 30 unidades",
+          "image": "assets/productos/paquete-mariposas-30.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "68" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "item": {
+          "@type": "Product",
+          "name": "Mariposas diferentes colores",
+          "image": "assets/productos/mariposas-colores.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "50" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "item": {
+          "@type": "Product",
+          "name": "Estuche + mariposa trucha",
+          "image": "assets/productos/estuche-mariposa.png",
+          "offers": { "@type": "Offer", "priceCurrency": "PEN", "price": "49" }
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#productos">Saltar a productos</a>
+
   <div class="topbar">
     <div class="container topbar-inner">
       <span>📍 Av. Jesús N° 1004, Paucarpata - Arequipa</span>
@@ -102,6 +224,9 @@
           <div class="hero-logo-wrap">
             <img src="assets/logo.png" alt="Emblema de Pescasur Arequipa" class="hero-logo">
           </div>
+          <img class="hero-thumb hero-thumb--atarraya" src="assets/productos/atarrayas.png" alt="" aria-hidden="true">
+          <img class="hero-thumb hero-thumb--maletin" src="assets/productos/maletin-pesca.png" alt="" aria-hidden="true">
+          <img class="hero-thumb hero-thumb--senuelo" src="assets/productos/senuelo-vibrador.png" alt="" aria-hidden="true">
           <div class="floating-card floating-card--top">
             <span class="floating-icon">⭐</span>
             <div><strong>5.0 en Google</strong><small>+50 reseñas</small></div>
@@ -143,6 +268,14 @@
           <button class="filter" data-filter="moscas" role="tab" aria-selected="false">Moscas y mariposas</button>
           <button class="filter" data-filter="cajas" role="tab" aria-selected="false">Cajas</button>
           <button class="filter" data-filter="accesorios" role="tab" aria-selected="false">Accesorios</button>
+        </div>
+
+        <div class="product-tools reveal">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 105.9 13.4l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>
+            <input type="search" id="productSearch" placeholder="Buscar atarraya, señuelo, mariposas..." aria-label="Buscar productos">
+          </label>
+          <p class="result-count" id="resultCount" aria-live="polite">11 productos</p>
         </div>
 
         <div class="product-grid" id="productGrid">
@@ -244,6 +377,10 @@
               <a class="product-link" href="https://wa.me/51918923221?text=Hola%20Pescasur%2C%20quiero%20cotizar%20estuche%20con%20mariposa%20para%20trucha" target="_blank" rel="noopener">Cotizar <span>→</span></a>
             </div>
           </article>
+
+          <div class="no-results" id="noResults" hidden>
+            No encontramos productos con ese nombre. Escríbenos por WhatsApp y te ayudamos.
+          </div>
         </div>
       </div>
     </section>
@@ -307,6 +444,33 @@
           <a href="https://wa.me/51918923221?text=Hola%20Pescasur%2C%20quiero%20ayuda%20para%20encontrar%20un%20producto" target="_blank" rel="noopener">WhatsApp 918 923 221</a>.
           Si algún catálogo muestra datos desactualizados, confirma siempre con la tienda.
         </p>
+      </div>
+    </section>
+
+    <section class="how" id="como-comprar">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cómo comprar</span>
+          <h2>Tres pasos y listo</h2>
+          <p>Compra con la confianza de una tienda física en Arequipa y atención directa por WhatsApp.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-number">01</span>
+            <h3>Elige tu producto</h3>
+            <p>Revisa las fotos y los precios de referencia en esta web o abre el catálogo oficial que necesites.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-number">02</span>
+            <h3>Escríbenos por WhatsApp</h3>
+            <p>Envía el nombre o una foto del producto al <strong>918 923 221</strong> para consultar disponibilidad.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-number">03</span>
+            <h3>Confirma y recibe</h3>
+            <p>Confirmamos precio final y envío. Trabajamos con contraentrega para que pagues al recibir.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -459,6 +623,39 @@
       </div>
     </section>
 
+    <section class="faq" id="preguntas">
+      <div class="container faq-grid">
+        <div class="faq-copy reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Tu compra, sin dudas</h2>
+          <p>Aquí están las respuestas rápidas. Si te queda algo, escríbenos directamente a la tienda.</p>
+          <a class="btn btn-outline" href="https://wa.me/51918923221?text=Hola%20Pescasur%2C%20tengo%20una%20pregunta" target="_blank" rel="noopener">Hacer una pregunta</a>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>¿Hacen envíos a todo el Perú?</summary>
+            <p>Sí. Enviamos a todo el Perú y trabajamos con contraentrega.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Puedo pagar al recibir mi pedido?</summary>
+            <p>Sí. La contraentrega permite pagar cuando recibes tu pedido.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Dónde queda la tienda?</summary>
+            <p>Estamos en Av. Jesús N° 1004, Paucarpata - Arequipa. Atención de lunes a domingo.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Cómo confirmo precio y disponibilidad?</summary>
+            <p>Escríbenos al <strong>918 923 221</strong> con el nombre o una foto del producto. Te respondemos por WhatsApp.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>¿Los precios de la web son finales?</summary>
+            <p>Son precios de referencia tomados de los catálogos. El precio final se confirma por WhatsApp según disponibilidad y presentación.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contacto">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
@@ -490,13 +687,18 @@
           <div class="field">
             <label for="product">Producto de interés</label>
             <select id="product" name="product" required>
-              <option value="">Selecciona una categoría</option>
-              <option>Atarrayas</option>
-              <option>Cañas y kits</option>
-              <option>Señuelos</option>
-              <option>Moscas y mariposas</option>
-              <option>Cajas</option>
-              <option>Accesorios</option>
+              <option value="">Selecciona un producto</option>
+              <option>Atarrayas originales</option>
+              <option>Maletín de pesca</option>
+              <option>Caja señuelo moscas</option>
+              <option>Caja moscas 40 unidades</option>
+              <option>Señuelo vibrador con cuchara</option>
+              <option>Señuelo para trucha</option>
+              <option>Señuelos para truchas</option>
+              <option>Paquete de mariposas 10 unidades</option>
+              <option>Paquete de mariposas 30 unidades</option>
+              <option>Mariposas diferentes colores</option>
+              <option>Estuche + mariposa trucha</option>
               <option>Otro / asesoría</option>
             </select>
           </div>
@@ -522,9 +724,11 @@
         <a href="#inicio">Inicio</a>
         <a href="#productos">Productos</a>
         <a href="#catalogos">Catálogos</a>
+        <a href="#como-comprar">Cómo comprar</a>
         <a href="#precios">Precios</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#ubicacion">Ubicación</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
         <a href="#contacto">Contacto</a>
       </div>
       <div>

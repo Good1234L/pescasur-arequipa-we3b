@@ -2,6 +2,14 @@
 
 Sitio estático listo para Vercel. No necesita build ni dependencias.
 
+## Incluye
+
+- 11 productos con fotos y precios de los catálogos oficiales.
+- Buscador y filtros combinables por categoría.
+- Secciones de catálogos, cómo comprar, precios destacados y preguntas frecuentes.
+- Formulario que abre WhatsApp con el producto seleccionado.
+- Datos estructurados JSON-LD para SEO.
+
 ## Subir a Vercel desde la computadora
 
 1. Instala Node.js y la CLI de Vercel:
