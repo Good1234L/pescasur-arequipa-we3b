@@ -23,6 +23,24 @@
     });
   }
 
+  // Tabs de catálogos incrustados
+  const embedTabs = Array.from(document.querySelectorAll(".embed-tab"));
+  const embedFrames = Array.from(document.querySelectorAll(".embed-frame"));
+
+  embedTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const name = tab.dataset.embed;
+      embedTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      embedFrames.forEach((frame) => {
+        frame.classList.toggle("is-active", frame.dataset.frame === name);
+      });
+    });
+  });
+
   // Filtros y buscador de productos
   const filters = Array.from(document.querySelectorAll(".filter"));
   const products = Array.from(document.querySelectorAll(".product-card"));
