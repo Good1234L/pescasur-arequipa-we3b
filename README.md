@@ -4,7 +4,9 @@ Sitio estático listo para Vercel. No necesita build ni dependencias.
 
 ## Incluye
 
-- 11 productos verificados con foto, nombre y precio de los catálogos oficiales.
+- 48 productos con foto, nombre y descripción verificados uno por uno con visión artificial.
+- Los 5 modelos de atarraya muestran precio exacto leído del catálogo (S/ 140 a S/ 200).
+- Los demás productos sin precio claro se muestran como "Consultar precio".
 - Buscador y filtros combinables por categoría.
 - Catálogos completos incrustados: recorre las 4 guías oficiales página por página sin salir de la web.
 - Secciones de catálogos, cómo comprar, precios destacados y preguntas frecuentes.
