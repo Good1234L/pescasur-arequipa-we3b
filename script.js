@@ -42,12 +42,14 @@
   });
 
   // Filtros y buscador de productos
-  const filters = Array.from(document.querySelectorAll(".filter"));
+  const filters = Array.from(document.querySelectorAll(".filter[data-filter]"));
+  const ambienteFilters = Array.from(document.querySelectorAll(".filter[data-ambiente]"));
   const products = Array.from(document.querySelectorAll(".product-card"));
   const searchInput = document.getElementById("productSearch");
   const resultCount = document.getElementById("resultCount");
   const noResults = document.getElementById("noResults");
   let currentFilter = "all";
+  let currentAmbiente = "all";
 
   function normalize(value) {
     return (value || "").trim().toLocaleLowerCase("es");
@@ -59,8 +61,10 @@
 
     products.forEach((card) => {
       const categoryMatches = currentFilter === "all" || card.dataset.category === currentFilter;
+      const amb = card.dataset.ambiente || "ambos";
+      const ambienteMatches = currentAmbiente === "all" || amb === currentAmbiente || amb === "ambos";
       const searchMatches = !term || normalize(card.textContent).includes(term) || normalize(card.dataset.product).includes(term);
-      const shouldShow = categoryMatches && searchMatches;
+      const shouldShow = categoryMatches && ambienteMatches && searchMatches;
 
       card.classList.toggle("is-hidden", !shouldShow);
       card.setAttribute("aria-hidden", String(!shouldShow));
@@ -75,18 +79,29 @@
 
   function setFilter(value) {
     currentFilter = value;
-
     filters.forEach((button) => {
       const isActive = button.dataset.filter === value;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-selected", String(isActive));
     });
+    applyFilters();
+  }
 
+  function setAmbiente(value) {
+    currentAmbiente = value;
+    ambienteFilters.forEach((button) => {
+      const isActive = button.dataset.ambiente === value;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-selected", String(isActive));
+    });
     applyFilters();
   }
 
   filters.forEach((button) => {
     button.addEventListener("click", () => setFilter(button.dataset.filter));
+  });
+  ambienteFilters.forEach((button) => {
+    button.addEventListener("click", () => setAmbiente(button.dataset.ambiente));
   });
 
   document.querySelectorAll("[data-category-link]").forEach((link) => {
