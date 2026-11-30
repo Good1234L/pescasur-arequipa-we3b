@@ -44,12 +44,42 @@
   // Filtros y buscador de productos
   const filters = Array.from(document.querySelectorAll(".filter[data-filter]"));
   const ambienteFilters = Array.from(document.querySelectorAll(".filter[data-ambiente]"));
-  const products = Array.from(document.querySelectorAll(".product-card"));
+  let products = Array.from(document.querySelectorAll(".product-card"));
   const searchInput = document.getElementById("productSearch");
   const resultCount = document.getElementById("resultCount");
   const noResults = document.getElementById("noResults");
+  const productGrid = document.getElementById("productGrid");
   let currentFilter = "all";
   let currentAmbiente = "all";
+
+  function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function renderProducts(items){
+    if(!productGrid) return;
+    productGrid.innerHTML = items.map(p=>`<article class="product-card reveal is-visible" data-category="${esc(p.category)}" data-product="${esc(p.product)}" data-source="${esc(p.source||'')}" data-ambiente="${esc(p.ambiente||'ambos')}">
+            <div class="product-media"><span class="product-badge">${esc(p.badge||'')}</span><img src="${esc(p.image||'assets/productos/placeholder-pendiente.svg')}" alt="${esc(p.alt||p.name||p.product||'Producto')}" loading="lazy"></div>
+            <div class="product-body">
+              <div class="product-title-row"><h3>${esc(p.name||p.product||'')}</h3><strong class="product-price">${esc(p.price||'')}</strong></div>
+              <p>${esc(p.description||'')}</p>
+              <a class="product-link" href="${esc(p.whatsapp||'#')}" target="_blank" rel="noopener">Cotizar <span>&rarr;</span></a>
+            </div>
+          </article>`).join("");
+    products = Array.from(productGrid.querySelectorAll(".product-card"));
+  }
+
+  async function loadProducts(){
+    if(!productGrid) return;
+    try{
+      const r = await fetch("assets/productos.json", {cache:"no-store"});
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const items = await r.json();
+      if(Array.isArray(items)){
+        renderProducts(items);
+        applyFilters();
+      }
+    }catch(e){
+      console.error("No se pudieron cargar productos", e);
+    }
+  }
 
   function normalize(value) {
     return (value || "").trim().toLocaleLowerCase("es");
@@ -120,6 +150,7 @@
   }
 
   applyFilters();
+  loadProducts();
 
   // Animaciones de entrada
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
@@ -202,7 +233,6 @@
   }
 
   // Lightbox: ver imagen del producto al presionarla
-  const productGrid = document.getElementById("productGrid");
   if (productGrid) {
     let lightbox = null;
     let lastFocused = null;
