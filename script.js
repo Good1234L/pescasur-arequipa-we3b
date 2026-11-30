@@ -84,13 +84,20 @@
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-selected", String(isActive));
     });
+    if (value === "all") {
+      currentAmbiente = "all";
+      ambienteFilters.forEach((button) => {
+        button.classList.toggle("is-active", false);
+        button.setAttribute("aria-selected", "false");
+      });
+    }
     applyFilters();
   }
 
   function setAmbiente(value) {
-    currentAmbiente = value;
+    currentAmbiente = currentAmbiente === value ? "all" : value;
     ambienteFilters.forEach((button) => {
-      const isActive = button.dataset.ambiente === value;
+      const isActive = button.dataset.ambiente === currentAmbiente;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-selected", String(isActive));
     });
