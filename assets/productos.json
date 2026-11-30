@@ -5055,5 +5055,18 @@
     "price": "S/. 119 soles",
     "description": "Atarraya 5 Kilos (Blanco - Tipo Disco): Color Blanco, Tipo Disco, Grosor #0.35, Material Monofilamento, Altura 3 metros, Radio 6-7 metros, Coco 1 dedo -> S/. 119 soles",
     "whatsapp": "https://wa.me/51918923221?text=Hola%20Pescasur%2C%20quiero%20consultar%20por%3A%20Atarraya%205%20Kilos%20%28Blanco%20-%20Tipo%20Disco%29"
+  },
+  {
+    "category": "accesorios",
+    "product": "Producto de prueba (borrar)",
+    "ambiente": "ambos",
+    "source": "test",
+    "badge": "Prueba",
+    "image": "assets/productos/placeholder-pendiente.svg",
+    "alt": "Producto de prueba",
+    "name": "Producto de prueba (borrar)",
+    "price": "S/. 1",
+    "description": "Producto temporal para verificar publicación.",
+    "whatsapp": "https://wa.me/51918923221?text=Hola%20Pescasur%2C%20quiero%20consultar%20por%3A%20Producto%20de%20prueba"
   }
 ]
