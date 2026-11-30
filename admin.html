@@ -3,76 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin - Pescasur</title>
+  <title>Panel Pescasur | Administración</title>
   <style>
-    :root{--bg:#0b1b2b;--card:#12263a;--muted:#9fb3c8;--text:#ecf4ff;--accent:#2dd4bf;--danger:#ef4444;--line:#234}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#071522,#0b1b2b);color:var(--text)}
-    .wrap{max-width:1100px;margin:0 auto;padding:24px} h1{margin:0 0 8px;font-size:28px} p.muted{color:var(--muted);margin:0 0 20px}
-    .grid{display:grid;grid-template-columns:360px 1fr;gap:20px} @media(max-width:900px){.grid{grid-template-columns:1fr}}
-    .card{background:rgba(18,38,58,.95);border:1px solid var(--line);border-radius:14px;padding:18px}
-    label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px} input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2b445d;background:#0d2033;color:var(--text)}
-    textarea{min-height:88px;resize:vertical} button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
-    .btn{background:var(--accent);color:#042018} .btn:disabled{opacity:.5;cursor:not-allowed} .btn-danger{background:#3b1212;color:#fecaca;border:1px solid #7f1d1d}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .status{font-size:13px;color:var(--muted);margin-top:10px;white-space:pre-wrap}
-    .list{display:grid;gap:10px;max-height:72vh;overflow:auto} .item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0f2235}
-    .item img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#081726} .item h3{margin:0;font-size:15px} .item p{margin:2px 0 0;font-size:12px;color:var(--muted)}
-    .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#16324a;color:#bfe3ff;margin-left:6px}
-    .topbar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
-    .small{font-size:12px;color:var(--muted)} code{background:#081726;padding:2px 5px;border-radius:4px}
+    :root{--bg:#071a2b;--bg2:#0d2740;--card:#ffffff;--card2:#f5f9fc;--text:#14283d;--muted:#5f7285;--line:#dbe7f1;--brand:#0b5ea8;--brand2:#0e7ac4;--accent:#16a34a;--danger:#dc2626;--shadow:0 10px 30px rgba(10,35,60,.08)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#eef4f9;color:var(--text)}
+    .hero{background:linear-gradient(135deg,var(--bg),var(--bg2));color:#fff;padding:28px 20px 70px}
+    .hero-inner,.wrap{max-width:1180px;margin:0 auto} .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#1aa6d8,#0b5ea8);display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+    .brand h1{margin:0;font-size:28px;line-height:1.1} .brand p{margin:4px 0 0;color:rgba(255,255,255,.82)}
+    .wrap{padding:0 20px 28px;margin-top:-42px}
+    .grid{display:grid;grid-template-columns:420px 1fr;gap:20px} @media(max-width:980px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+    .card-h{padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#fbfdff)}
+    .card-h h2{margin:0;font-size:18px} .card-h p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .card-b{padding:20px}
+    label{display:block;font-size:13px;font-weight:600;color:#29465f;margin:12px 0 6px}
+    input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid #cfdde9;background:#fff;color:var(--text);font:inherit}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(14,122,196,.18);border-color:#8fc0e2}
+    textarea{min-height:96px;resize:vertical}
+    .row{display:flex;gap:10px;flex-wrap:wrap} .row>*{flex:1}
+    button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font:inherit}
+    .btn{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff} .btn:hover{filter:brightness(1.03)}
+    .btn:disabled{opacity:.55;cursor:not-allowed} .btn-ghost{background:#eef5fb;color:#184f7a;border:1px solid #d5e5f2}
+    .btn-danger{background:#fff1f1;color:var(--danger);border:1px solid #fecaca;padding:9px 12px;border-radius:10px;font-weight:600}
+    .status{margin-top:14px;padding:12px 13px;border-radius:12px;background:var(--card2);color:#355067;font-size:13px;white-space:pre-wrap;border:1px solid #e3edf5}
+    .list{display:grid;gap:12px;max-height:72vh;overflow:auto;padding-right:2px}
+    .item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .item img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#eef4f9;border:1px solid #e5eef6}
+    .item h3{margin:0;font-size:15px;line-height:1.3} .item p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 10px;border-radius:999px;background:#e8f3fc;color:#0b5ea8;font-size:13px;font-weight:700}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#f0f6fb;color:#496276;border:1px solid #dfeaf3}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px}
+    .divider{height:1px;background:var(--line);margin:20px 0}
+    .top-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+    .small{font-size:12px;color:rgba(255,255,255,.75)} #repoLabel{color:rgba(255,255,255,.75);font-size:12px}
+    details{border:1px solid #e1ebf4;border-radius:12px;padding:10px 12px;background:#fbfdff}
+    summary{cursor:pointer;font-weight:600;color:#2b4b63} details .hint{margin:8px 0 0}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <h1>Panel Admin - Pescasur</h1>
-        <p class="muted">Agrega productos y publícalos directo a GitHub (Vercel se redeploya). El token se guarda solo en este navegador.</p>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>Panel de Administración</h1>
+          <p>Pescasur Arequipa · Publica productos directo a la web</p>
+          <div id="repoLabel"></div>
+        </div>
       </div>
-      <div class="small" id="repoLabel"></div>
     </div>
+  </div>
 
+  <div class="wrap">
     <div class="grid">
       <div class="card">
-        <h2 style="margin:0 0 6px;font-size:18px">Configuración</h2>
-        <label>GitHub Token (PAT, permiso repo contents)</label>
-        <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-        <div class="row" style="margin-top:10px">
-          <button class="btn" id="saveToken">Guardar token</button>
-          <button class="btn-danger" id="clearToken">Borrar</button>
+        <div class="card-h">
+          <h2>Agregar producto</h2>
+          <p>Completa los datos y publícalo. Vercel lo mostrará en la web en ~1–2 minutos.</p>
         </div>
-        <label>Owner / Repo / Branch</label>
-        <input id="owner" value="Good1234L">
-        <input id="repo" value="pescasur-arequipa-we3b" style="margin-top:8px">
-        <input id="branch" value="main" style="margin-top:8px">
+        <div class="card-b">
+          <label>Nombre del producto</label>
+          <input id="name" placeholder="Ej: Carrete Shimano Sedona 4000">
 
-        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-        <h2 style="margin:0 0 6px;font-size:18px">Nuevo producto</h2>
-        <label>Nombre</label><input id="name" placeholder="Ej: Carrete Shimano ...">
-        <label>Precio (texto como aparece)</label><input id="price" placeholder="S/. 199 / Consultar">
-        <label>Descripción</label><textarea id="desc" placeholder="Descripción del producto"></textarea>
-        <label>Categoría</label>
-        <select id="category">
-          <option value="mallas">Atarrayas</option><option value="canas">Cañas</option><option value="carretes">Carretes</option>
-          <option value="senuelos">Señuelos</option><option value="lineas">Líneas</option><option value="plomos">Plomos/Anzuelos</option>
-          <option value="cajas">Cajas</option><option value="indumentaria">Indumentaria</option><option value="buceo">Buceo</option><option value="accesorios">Accesorios</option>
-        </select>
-        <label>Ambiente</label>
-        <select id="ambiente"><option value="ambos">Río y Mar</option><option value="rio">Río</option><option value="mar">Mar</option></select>
-        <label>Etiqueta (badge)</label><input id="badge" placeholder="Ej: Carretes">
-        <label>Imagen</label><input id="image" type="file" accept="image/*">
-        <div class="row" style="margin-top:14px">
-          <button class="btn" id="publish">Publicar producto</button>
+          <div class="row">
+            <div>
+              <label>Precio</label>
+              <input id="price" placeholder="Ej: S/. 250 o Consultar">
+            </div>
+            <div>
+              <label>Etiqueta</label>
+              <input id="badge" placeholder="Ej: Carretes">
+            </div>
+          </div>
+
+          <label>Descripción</label>
+          <textarea id="desc" placeholder="Describe el producto, medidas, modelo o detalles importantes"></textarea>
+
+          <div class="row">
+            <div>
+              <label>Categoría</label>
+              <select id="category">
+                <option value="mallas">Atarrayas</option><option value="canas">Cañas</option><option value="carretes">Carretes</option>
+                <option value="senuelos">Señuelos</option><option value="lineas">Líneas</option><option value="plomos">Plomos/Anzuelos</option>
+                <option value="cajas">Cajas</option><option value="indumentaria">Indumentaria</option><option value="buceo">Buceo</option><option value="accesorios">Accesorios</option>
+              </select>
+            </div>
+            <div>
+              <label>Ambiente</label>
+              <select id="ambiente"><option value="ambos">Río y Mar</option><option value="rio">Río</option><option value="mar">Mar</option></select>
+            </div>
+          </div>
+
+          <label>Foto del producto</label>
+          <input id="image" type="file" accept="image/*">
+          <div class="hint">Si no subes foto, se usará una imagen provisional.</div>
+
+          <div class="row" style="margin-top:16px">
+            <button class="btn" id="publish">Publicar producto</button>
+            <button class="btn-ghost" id="reload">Recargar lista</button>
+          </div>
+          <div class="status" id="status">Listo para publicar.</div>
+
+          <div class="divider"></div>
+          <details>
+            <summary>Configuración de conexión (GitHub)</summary>
+            <label>Token de GitHub (PAT)</label>
+            <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+            <div class="row" style="margin-top:10px">
+              <button class="btn-ghost" id="saveToken" type="button">Guardar token</button>
+              <button class="btn-danger" id="clearToken" type="button">Borrar token</button>
+            </div>
+            <div class="hint">El token se guarda solo en este navegador. Debe tener permiso <strong>Contents: Read and write</strong> para este repo.</div>
+            <label>Owner</label><input id="owner" value="Good1234L">
+            <label>Repositorio</label><input id="repo" value="pescasur-arequipa-we3b">
+            <label>Rama</label><input id="branch" value="main">
+          </details>
         </div>
-        <div class="status" id="status">Listo.</div>
       </div>
 
       <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <h2 style="margin:0;font-size:18px">Productos actuales <span class="pill" id="count">0</span></h2>
-          <button class="btn" id="reload">Recargar</button>
+        <div class="card-h">
+          <div class="top-actions">
+            <div>
+              <h2>Productos publicados</h2>
+              <p>Administra el catálogo actual. Borrar también hace commit.</p>
+            </div>
+            <span class="pill" id="count">0</span>
+          </div>
         </div>
-        <div class="small" style="margin-bottom:10px">Borrar elimina del JSON y hace commit. La imagen queda en el repo (no se borra).</div>
-        <div class="list" id="list"></div>
+        <div class="card-b">
+          <div class="list" id="list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -82,22 +145,18 @@ const $=id=>document.getElementById(id);
 const CFG='pescasur_admin_cfg';
 const state={products:[], sha:null, path:'assets/productos.json'};
 
-function loadCfg(){
-  try{ return JSON.parse(localStorage.getItem(CFG)||'{}'); }catch{ return {}; }
-}
+function loadCfg(){ try{ return JSON.parse(localStorage.getItem(CFG)||'{}'); }catch{ return {}; } }
 function saveCfg(c){ localStorage.setItem(CFG, JSON.stringify(c)); }
-function getCfg(){
-  const c=loadCfg();
-  return {token:$('token').value.trim()||c.token||'', owner:$('owner').value.trim(), repo:$('repo').value.trim(), branch:$('branch').value.trim()||'main'};
-}
+function getCfg(){ const c=loadCfg(); return {token:$('token').value.trim()||c.token||'', owner:$('owner').value.trim(), repo:$('repo').value.trim(), branch:$('branch').value.trim()||'main'}; }
 function setStatus(msg){ $('status').textContent=msg; }
 function slug(s){ return (s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70) || 'producto'; }
 function b64Utf8(str){ return btoa(unescape(encodeURIComponent(str))); }
 function fileToBase64(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(file); }); }
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 async function gh(path, opts={}){
   const {token,owner,repo}=getCfg();
-  if(!token) throw new Error('Falta el GitHub token');
+  if(!token) throw new Error('Falta el token de GitHub. Ábrelo en Configuración de conexión.');
   const url=`https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
   const r=await fetch(url,{...opts, headers:{'Authorization':`Bearer ${token}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28', ...(opts.headers||{})}});
   if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}: ${t.slice(0,200)}`); }
@@ -112,8 +171,11 @@ async function loadProducts(){
   const content=decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));
   state.products=JSON.parse(content);
   renderList();
-  setStatus(`Cargados ${state.products.length} productos.`);
+  setStatus(`Listo. ${state.products.length} productos cargados.`);
 }
+
+function catLabel(v){ return ({mallas:'Atarrayas',canas:'Cañas',carretes:'Carretes',senuelos:'Señuelos',lineas:'Líneas',plomos:'Plomos/Anzuelos',cajas:'Cajas',indumentaria:'Indumentaria',buceo:'Buceo',accesorios:'Accesorios'})[v]||v||''; }
+function ambLabel(v){ return ({rio:'Río',mar:'Mar',ambos:'Río y Mar'})[v]||v||''; }
 
 function renderList(){
   $('count').textContent=state.products.length;
@@ -121,12 +183,11 @@ function renderList(){
   [...state.products].slice().reverse().forEach((p,ri)=>{
     const i=state.products.length-1-ri;
     const el=document.createElement('div'); el.className='item';
-    el.innerHTML=`<img src="${p.image||'assets/productos/placeholder-pendiente.svg'}" alt=""><div><h3>${escapeHtml(p.name||p.product||'')}</h3><p>${escapeHtml(p.price||'')} · ${escapeHtml(p.category||'')} · ${escapeHtml(p.ambiente||'')}</p></div><button class="btn-danger" data-i="${i}">Borrar</button>`;
+    el.innerHTML=`<img src="${escapeHtml(p.image||'assets/productos/placeholder-pendiente.svg')}" alt=""><div><h3>${escapeHtml(p.name||p.product||'')}</h3><p>${escapeHtml(p.price||'Sin precio')}</p><div class="meta"><span class="tag">${escapeHtml(catLabel(p.category))}</span><span class="tag">${escapeHtml(ambLabel(p.ambiente||'ambos'))}</span></div></div><button class="btn-danger" data-i="${i}">Borrar</button>`;
     el.querySelector('button').onclick=()=>deleteProduct(i);
     list.appendChild(el);
   });
 }
-function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 async function putFile(path, contentB64, message, sha){
   const {branch}=getCfg();
@@ -137,8 +198,8 @@ async function putFile(path, contentB64, message, sha){
 
 async function publish(){
   try{
-    const cfg=getCfg(); if(!cfg.token) throw new Error('Guarda tu GitHub token primero.');
-    const name=$('name').value.trim(); if(!name) throw new Error('Falta nombre');
+    const cfg=getCfg(); if(!cfg.token) throw new Error('Falta el token de GitHub. Ábrelo en Configuración de conexión.');
+    const name=$('name').value.trim(); if(!name) throw new Error('Falta el nombre del producto.');
     const price=$('price').value.trim(); const desc=$('desc').value.trim();
     const category=$('category').value; const ambiente=$('ambiente').value;
     const badge=$('badge').value.trim() || $('category').selectedOptions[0].textContent;
@@ -155,25 +216,21 @@ async function publish(){
       await putFile(imagePath, imgB64, `Add product image: ${name}`);
     }
 
-    const product={
-      category, product:name, ambiente, source:'admin',
-      badge, image:imagePath, alt:name, name, price, description:desc,
-      whatsapp:`https://wa.me/51918923221?text=${encodeURIComponent('Hola Pescasur, quiero consultar por: '+name)}`
-    };
+    const product={category, product:name, ambiente, source:'admin', badge, image:imagePath, alt:name, name, price, description:desc, whatsapp:`https://wa.me/51918923221?text=${encodeURIComponent('Hola Pescasur, quiero consultar por: '+name)}`};
     state.products.push(product);
-    setStatus('Publicando productos.json...');
+    setStatus('Publicando producto en la web...');
     const jsonB64=b64Utf8(JSON.stringify(state.products,null,2));
     const res=await putFile(state.path, jsonB64, `Add product: ${name}`, state.sha);
     state.sha=res.content.sha;
     renderList();
     $('name').value=''; $('price').value=''; $('desc').value=''; $('badge').value=''; $('image').value='';
-    setStatus('Publicado. Vercel redeployará en ~1-2 min. Los clientes lo verán luego del deploy.');
+    setStatus('Producto publicado. Vercel actualizará la web en ~1–2 minutos.');
   }catch(e){ console.error(e); setStatus('Error: '+e.message); }
   finally{ $('publish').disabled=false; }
 }
 
 async function deleteProduct(i){
-  if(!confirm('¿Borrar este producto?')) return;
+  if(!confirm('¿Borrar este producto del catálogo?')) return;
   try{
     $('publish').disabled=true;
     const name=state.products[i]?.name||state.products[i]?.product||'producto';
@@ -183,7 +240,7 @@ async function deleteProduct(i){
     const res=await putFile(state.path, jsonB64, `Delete product: ${name}`, state.sha);
     state.sha=res.content.sha;
     renderList();
-    setStatus('Producto borrado. Vercel redeployará en ~1-2 min.');
+    setStatus('Producto borrado. Vercel actualizará la web en ~1–2 minutos.');
   }catch(e){ console.error(e); setStatus('Error: '+e.message); await loadProducts(); }
   finally{ $('publish').disabled=false; }
 }
@@ -196,9 +253,9 @@ $('reload').onclick=()=>loadProducts().catch(e=>setStatus('Error: '+e.message));
 (function init(){
   const c=loadCfg();
   if(c.owner) $('owner').value=c.owner; if(c.repo) $('repo').value=c.repo; if(c.branch) $('branch').value=c.branch;
-  $('repoLabel').textContent=`${$('owner').value}/${$('repo').value}`;
-  if(c.token) setStatus('Token guardado. Puedes recargar o publicar.');
-  loadProducts().catch(e=>setStatus('Carga inicial: '+e.message+' (guarda el token si falta).'));
+  $('repoLabel').textContent=`${$('owner').value}/${$('repo').value} · rama ${$('branch').value}`;
+  if(c.token) setStatus('Token guardado. Listo para cargar o publicar productos.');
+  loadProducts().catch(e=>setStatus('No se pudo cargar la lista: '+e.message));
 })();
 </script>
 </body>
