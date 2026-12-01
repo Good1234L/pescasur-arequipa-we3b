@@ -2162,3 +2162,40 @@ body.lightbox-open {
 @keyframes ringSpin{from{transform:rotateZ(0deg) rotateX(66deg)}to{transform:rotateZ(360deg) rotateX(66deg)}}
 @keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2%,3%,0) scale(1.05)}}
 @media (prefers-reduced-motion: reduce){.splash,.splash-inner,.splash-logo,.splash-loader span,.splash-ring,.splash-orb{animation:none!important;transition:none!important}}
+
+/* Underwater theme */
+body{background:radial-gradient(ellipse at 50% 0%,#0a4f70 0%,#063a57 25%,#04253b 55%,#02131f 100%);color:#e8f6ff}
+.ocean-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,rgba(80,220,255,.18),transparent 45%),radial-gradient(ellipse at 80% 20%,rgba(45,212,191,.12),transparent 35%),radial-gradient(ellipse at 20% 80%,rgba(14,165,233,.10),transparent 40%)}
+.ocean-rays{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(115deg,rgba(170,240,255,.06) 0 18px,rgba(170,240,255,0) 18px 90px);transform:perspective(600px) rotateX(35deg);transform-origin:top;filter:blur(1px);opacity:.45;animation:raysDrift 18s ease-in-out infinite alternate}
+.ocean-bubbles span{position:absolute;bottom:-120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.45),rgba(160,230,255,.12) 45%,rgba(160,230,255,.02) 70%);box-shadow:inset 0 0 12px rgba(255,255,255,.2);animation:bubbleUp linear infinite}
+.ocean-bubbles span:nth-child(1){left:6%;width:18px;height:18px;animation-duration:14s;animation-delay:0s}
+.ocean-bubbles span:nth-child(2){left:14%;width:10px;height:10px;animation-duration:11s;animation-delay:2s}
+.ocean-bubbles span:nth-child(3){left:24%;width:26px;height:26px;animation-duration:18s;animation-delay:1s}
+.ocean-bubbles span:nth-child(4){left:36%;width:12px;height:12px;animation-duration:12s;animation-delay:4s}
+.ocean-bubbles span:nth-child(5){left:48%;width:22px;height:22px;animation-duration:16s;animation-delay:3s}
+.ocean-bubbles span:nth-child(6){left:60%;width:14px;height:14px;animation-duration:13s;animation-delay:5s}
+.ocean-bubbles span:nth-child(7){left:72%;width:30px;height:30px;animation-duration:20s;animation-delay:1.5s}
+.ocean-bubbles span:nth-child(8){left:82%;width:11px;height:11px;animation-duration:10s;animation-delay:6s}
+.ocean-bubbles span:nth-child(9){left:90%;width:20px;height:20px;animation-duration:17s;animation-delay:2.5s}
+.ocean-bubbles span:nth-child(10){left:95%;width:8px;height:8px;animation-duration:9s;animation-delay:7s}
+@keyframes bubbleUp{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}10%{opacity:.55}50%{transform:translateY(-55vh) translateX(12px) scale(1.02)}100%{transform:translateY(-115vh) translateX(-8px) scale(.98);opacity:0}}
+@keyframes raysDrift{from{transform:perspective(600px) rotateX(35deg) translateX(-2%)}to{transform:perspective(600px) rotateX(35deg) translateX(2%)}}
+/* surfaces */
+.section,.section-alt{background:transparent!important}
+.hero{background:linear-gradient(180deg,rgba(2,20,35,.15),rgba(2,20,35,0) 40%)}
+.topbar,.nav,.site-footer{background:rgba(2,22,38,.55)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(130,220,255,.12)!important}
+.product-card,.price-card,.contact-card,.catalog-card,.step,.faq-item,.embed-panel,.trust-item,.why-card,.info-card{background:linear-gradient(160deg,rgba(10,55,85,.55),rgba(4,28,48,.65))!important;border:1px solid rgba(140,230,255,.14)!important;box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(180,240,255,.08)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.product-card:hover,.price-card:hover,.catalog-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 50px rgba(0,30,60,.45),0 0 0 1px rgba(120,220,255,.18),0 0 30px rgba(56,189,248,.08)!important}
+.product-badge,.badge,.pill{background:rgba(56,189,248,.18)!important;color:#bff0ff!important;border:1px solid rgba(120,220,255,.2)}
+h1,h2,h3,.brand-name,.logo-text{color:#f0faff;text-shadow:0 4px 24px rgba(0,180,255,.12)}
+p,li,.muted,.product-desc,.meta{color:rgba(225,242,255,.82)}
+.filter{background:rgba(4,35,58,.55)!important;color:#dff4ff!important;border:1px solid rgba(130,220,255,.16)!important;backdrop-filter:blur(8px)}
+.filter:hover{background:rgba(20,80,120,.45)!important;border-color:rgba(140,230,255,.28)!important}
+.filter.is-active{background:linear-gradient(135deg,rgba(34,211,238,.35),rgba(14,122,196,.45))!important;color:#fff!important;border-color:rgba(140,230,255,.45)!important;box-shadow:0 0 20px rgba(56,189,248,.18)}
+.btn-primary,.btn.primary, .wa-float{box-shadow:0 10px 30px rgba(34,211,238,.2)}
+.section-kicker,.eyebrow{color:#7dd3fc!important}
+a{color:#9fe7ff}
+.product-media{background:linear-gradient(180deg,rgba(120,220,255,.06),rgba(2,20,35,.2))!important}
+.search-wrap input,.search-input,#productSearch{background:rgba(3,28,48,.65)!important;color:#e8f6ff!important;border:1px solid rgba(130,220,255,.18)!important}
+.search-wrap input::placeholder,#productSearch::placeholder{color:rgba(180,220,240,.55)}
+@media (prefers-reduced-motion: reduce){.ocean-bubbles span,.ocean-rays{animation:none!important}}
