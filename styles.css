@@ -2138,15 +2138,27 @@ body.lightbox-open {
 }
 
 /* Splash screen */
-.splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#0a3d66 0%,#041d33 55%,#02111f 100%);transition:opacity .55s ease,visibility .55s ease}
+.splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#020b16;transition:opacity .7s ease,visibility .7s ease}
 .splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-inner{text-align:center;color:#fff;animation:splashIn .8s ease-out both}
-.splash-logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));margin-bottom:14px;animation:splashPulse 2s ease-in-out infinite}
-.splash-brand{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:.18em;text-indent:.18em}
-.splash-sub{font-size:14px;letter-spacing:.45em;text-indent:.45em;color:rgba(255,255,255,.72);margin-top:4px}
-.splash-loader{width:140px;height:3px;background:rgba(255,255,255,.15);border-radius:999px;margin:28px auto 0;overflow:hidden}
-.splash-loader span{display:block;width:40%;height:100%;background:linear-gradient(90deg,#5fd4ff,#fff);border-radius:999px;animation:splashBar 1.1s ease-in-out infinite}
-@keyframes splashBar{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
-@keyframes splashIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@media (prefers-reduced-motion: reduce){.splash,.splash-inner,.splash-logo,.splash-loader span{animation:none!important;transition:none!important}}
+.splash-bg{position:absolute;inset:0;perspective:900px}
+.splash-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
+.splash-orb-a{width:60vmax;height:60vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle at 40% 40%,rgba(34,211,238,.35),rgba(14,122,196,.08) 45%,transparent 70%);animation:orbFloat 8s ease-in-out infinite alternate}
+.splash-orb-b{width:55vmax;height:55vmax;right:-20vmax;bottom:-25vmax;background:radial-gradient(circle at 60% 60%,rgba(16,185,129,.25),rgba(11,94,168,.06) 45%,transparent 70%);animation:orbFloat 10s ease-in-out infinite alternate-reverse}
+.splash-grid{position:absolute;inset:-20%;background-image:linear-gradient(rgba(95,212,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(95,212,255,.07) 1px,transparent 1px);background-size:56px 56px;transform:perspective(700px) rotateX(58deg) translateY(10%);transform-origin:center top;mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%)}
+.splash-inner{position:relative;text-align:center;color:#fff;padding:24px;transform-style:preserve-3d;animation:splashIn .9s cubic-bezier(.2,.8,.2,1) both}
+.splash-logo-wrap{position:relative;width:140px;height:140px;margin:0 auto 18px;display:grid;place-items:center;transform-style:preserve-3d}
+.splash-ring{position:absolute;border-radius:50%;border:1px solid rgba(125,211,252,.35);box-shadow:0 0 24px rgba(56,189,248,.18),inset 0 0 24px rgba(56,189,248,.08)}
+.splash-ring-a{inset:0;animation:ringSpin 10s linear infinite}
+.splash-ring-b{inset:14px;border-color:rgba(167,243,208,.28);box-shadow:0 0 24px rgba(52,211,153,.12),inset 0 0 20px rgba(52,211,153,.06);animation:ringSpin 7s linear infinite reverse}
+.splash-logo{width:92px;height:92px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 12px 28px rgba(0,180,255,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.5));animation:logoFloat 4s ease-in-out infinite}
+.splash-brand{font-size:clamp(34px,6.5vw,58px);font-weight:800;letter-spacing:.16em;text-indent:.16em;background:linear-gradient(180deg,#ffffff 20%,#9fdcff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 30px rgba(56,189,248,.15)}
+.splash-sub{font-size:13px;letter-spacing:.5em;text-indent:.5em;color:rgba(255,255,255,.72);margin-top:2px}
+.splash-tag{margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(167,243,208,.85)}
+.splash-loader{width:180px;height:4px;background:rgba(255,255,255,.1);border-radius:999px;margin:28px auto 0;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.splash-loader span{display:block;width:45%;height:100%;background:linear-gradient(90deg,rgba(56,189,248,0),#5fd4ff 40%,#a7f3d0 60%,rgba(167,243,208,0));border-radius:999px;animation:splashBar 1.2s ease-in-out infinite}
+@keyframes splashBar{0%{transform:translateX(-130%)}100%{transform:translateX(280%)}}
+@keyframes splashIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg)}50%{transform:translateY(-6px) rotateX(6deg) rotateY(-6deg)}}
+@keyframes ringSpin{from{transform:rotateZ(0deg) rotateX(66deg)}to{transform:rotateZ(360deg) rotateX(66deg)}}
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2%,3%,0) scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.splash,.splash-inner,.splash-logo,.splash-loader span,.splash-ring,.splash-orb{animation:none!important;transition:none!important}}
