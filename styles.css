@@ -2255,3 +2255,8 @@ details.faq-item{background:linear-gradient(160deg,rgba(8,52,82,.5),rgba(3,26,46
 /* force ocean buttons */
 .btn-primary,.btn.primary,a.btn-primary,a.btn.primary,.hero .btn-primary,.cta-btn,[class*='btn-primary']{background:linear-gradient(135deg,#22d3ee,#0ea5e9)!important;color:#042033!important;border:0!important;box-shadow:0 10px 30px rgba(34,211,238,.22)!important}
 .btn-primary:hover,.btn.primary:hover,a.btn-primary:hover{filter:brightness(1.07)!important;color:#021a2a!important}
+
+/* readability fixes */
+strong,b, .topbar strong,.hero strong,.stat strong,.stats strong{color:#f4fcff!important}
+.price-link,a.price-link,.card a:not(.btn):not(.btn-primary):not(.btn-secondary){color:#9fe7ff!important}
+.price-link:hover,a.price-link:hover{color:#fff!important}
