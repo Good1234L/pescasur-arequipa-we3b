@@ -149,8 +149,12 @@
     searchInput.addEventListener("input", applyFilters);
   }
 
+  const splash = document.getElementById("splash");
+  function hideSplash(){ if(splash) splash.classList.add("is-hidden"); }
+  const splashMin = new Promise(r=>setTimeout(r,900));
+
   applyFilters();
-  loadProducts();
+  Promise.all([loadProducts(), splashMin]).finally(()=>{ setTimeout(hideSplash, 150); });
 
   // Animaciones de entrada
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
