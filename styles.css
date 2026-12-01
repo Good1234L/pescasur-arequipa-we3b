@@ -2229,3 +2229,29 @@ hr,.divider{border-color:rgba(130,220,255,.12)!important}
 .wa-float{box-shadow:0 10px 30px rgba(37,211,102,.25)!important}
 img{border-radius:inherit}
 @media (prefers-reduced-motion: reduce){.ocean-bubbles span,.ocean-rays{animation:none!important}}
+
+/* Underwater coherence pass */
+.header,header.site-header{background:rgba(2,22,38,.62)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;border-bottom:1px solid rgba(130,220,255,.12)!important;box-shadow:0 4px 30px rgba(0,0,0,.2)!important}
+.header .logo-text,.header .brand-name,.header a{color:#eaf8ff!important}
+.floating-card,.step-card,.feature-card,.testimonial-card,.review-card,.price-highlight,.embed-frames,.contact-direct,.map-card,.hours-card,.info-pill,.stat,.stat-card,.quick-card,.category-card{
+  background:linear-gradient(160deg,rgba(8,52,82,.58),rgba(3,26,46,.72))!important;color:#e8f6ff!important;border:1px solid rgba(140,230,255,.14)!important;box-shadow:0 10px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(180,240,255,.08)!important;backdrop-filter:blur(10px)!important}
+.floating-card strong,.floating-card span,.floating-card p,.floating-card div,.step-card *, .feature-card *, .contact-direct *{color:inherit}
+.step-card p,.feature-card p,.floating-card p,.contact-direct p,.contact-direct span,.contact-direct a{color:rgba(220,240,252,.8)!important}
+.step-number,.feature-icon,.icon-circle,.step-icon{background:rgba(56,189,248,.16)!important;color:#8fe8ff!important;border:1px solid rgba(120,220,255,.18)!important;box-shadow:0 0 18px rgba(56,189,248,.1)!important}
+.embed-tab,.tab{background:rgba(4,35,58,.5)!important;color:#dff4ff!important;border:1px solid rgba(130,220,255,.14)!important}
+.embed-tab.is-active,.tab.active,.tab.is-active{background:linear-gradient(135deg,rgba(34,211,238,.32),rgba(14,122,196,.42))!important;color:#fff!important}
+.embed-frame{background:rgba(2,20,35,.4)!important;border:1px solid rgba(130,220,255,.12)!important}
+.hero-card,.hero-visual,.hero-image-wrap{background:transparent!important}
+.hero-badge,.trust-badge,.chip,.pill-badge{background:rgba(6,45,72,.6)!important;color:#dff4ff!important;border:1px solid rgba(130,220,255,.16)!important}
+details.faq-item summary, .faq-item summary, .faq-q{color:#f2fbff!important}
+details.faq-item{background:linear-gradient(160deg,rgba(8,52,82,.5),rgba(3,26,46,.65))!important}
+.footer-links a,.site-footer a,.footer a{color:rgba(210,238,252,.82)!important}
+.footer-links a:hover,.site-footer a:hover{color:#fff!important}
+.whatsapp-float,.wa-float,.float-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e)!important;color:#fff!important}
+.section-label,.overline,.pretitle{color:#7dd3fc!important}
+.no-results{color:rgba(210,235,250,.75)!important}
+*{scrollbar-color:rgba(95,212,255,.35) rgba(2,20,35,.2)}
+
+/* force ocean buttons */
+.btn-primary,.btn.primary,a.btn-primary,a.btn.primary,.hero .btn-primary,.cta-btn,[class*='btn-primary']{background:linear-gradient(135deg,#22d3ee,#0ea5e9)!important;color:#042033!important;border:0!important;box-shadow:0 10px 30px rgba(34,211,238,.22)!important}
+.btn-primary:hover,.btn.primary:hover,a.btn-primary:hover{filter:brightness(1.07)!important;color:#021a2a!important}
