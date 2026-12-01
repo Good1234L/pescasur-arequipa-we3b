@@ -2283,6 +2283,15 @@ a:not([class*="btn"]):not(.catalog-card):not(.wa-float):not([class*="float"]){co
 a:not([class*="btn"]):not(.catalog-card):not(.wa-float):not([class*="float"]):hover{color:#ffffff!important}
 
 /* rounded navigation pills (no layout shift) */
+@media (min-width: 861px) {
+  .nav {
+    background: transparent !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
 .nav > a:not(.btn) {
   position: relative;
   z-index: 1;
