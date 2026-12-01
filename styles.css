@@ -2164,9 +2164,9 @@ body.lightbox-open {
 @media (prefers-reduced-motion: reduce){.splash,.splash-inner,.splash-logo,.splash-loader span,.splash-ring,.splash-orb{animation:none!important;transition:none!important}}
 
 /* Underwater theme */
-body{background:radial-gradient(ellipse at 50% 0%,#0a4f70 0%,#063a57 25%,#04253b 55%,#02131f 100%);color:#e8f6ff}
-.ocean-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,rgba(80,220,255,.18),transparent 45%),radial-gradient(ellipse at 80% 20%,rgba(45,212,191,.12),transparent 35%),radial-gradient(ellipse at 20% 80%,rgba(14,165,233,.10),transparent 40%)}
-.ocean-rays{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(115deg,rgba(170,240,255,.06) 0 18px,rgba(170,240,255,0) 18px 90px);transform:perspective(600px) rotateX(35deg);transform-origin:top;filter:blur(1px);opacity:.45;animation:raysDrift 18s ease-in-out infinite alternate}
+body{background:radial-gradient(ellipse at 50% 0%,#0a4f70 0%,#063a57 25%,#04253b 55%,#02131f 100%)!important;color:#e8f6ff!important}
+.ocean-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% -10%,rgba(80,220,255,.16),transparent 45%),radial-gradient(ellipse at 80% 20%,rgba(45,212,191,.10),transparent 35%),radial-gradient(ellipse at 20% 80%,rgba(14,165,233,.08),transparent 40%)}
+.ocean-rays{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(115deg,rgba(170,240,255,.05) 0 18px,rgba(170,240,255,0) 18px 90px);transform:perspective(600px) rotateX(35deg);transform-origin:top;filter:blur(1px);opacity:.4;animation:raysDrift 18s ease-in-out infinite alternate}
 .ocean-bubbles span{position:absolute;bottom:-120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.45),rgba(160,230,255,.12) 45%,rgba(160,230,255,.02) 70%);box-shadow:inset 0 0 12px rgba(255,255,255,.2);animation:bubbleUp linear infinite}
 .ocean-bubbles span:nth-child(1){left:6%;width:18px;height:18px;animation-duration:14s;animation-delay:0s}
 .ocean-bubbles span:nth-child(2){left:14%;width:10px;height:10px;animation-duration:11s;animation-delay:2s}
@@ -2180,22 +2180,52 @@ body{background:radial-gradient(ellipse at 50% 0%,#0a4f70 0%,#063a57 25%,#04253b
 .ocean-bubbles span:nth-child(10){left:95%;width:8px;height:8px;animation-duration:9s;animation-delay:7s}
 @keyframes bubbleUp{0%{transform:translateY(0) translateX(0) scale(1);opacity:0}10%{opacity:.55}50%{transform:translateY(-55vh) translateX(12px) scale(1.02)}100%{transform:translateY(-115vh) translateX(-8px) scale(.98);opacity:0}}
 @keyframes raysDrift{from{transform:perspective(600px) rotateX(35deg) translateX(-2%)}to{transform:perspective(600px) rotateX(35deg) translateX(2%)}}
-/* surfaces */
-.section,.section-alt{background:transparent!important}
-.hero{background:linear-gradient(180deg,rgba(2,20,35,.15),rgba(2,20,35,0) 40%)}
-.topbar,.nav,.site-footer{background:rgba(2,22,38,.55)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(130,220,255,.12)!important}
-.product-card,.price-card,.contact-card,.catalog-card,.step,.faq-item,.embed-panel,.trust-item,.why-card,.info-card{background:linear-gradient(160deg,rgba(10,55,85,.55),rgba(4,28,48,.65))!important;border:1px solid rgba(140,230,255,.14)!important;box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(180,240,255,.08)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.product-card:hover,.price-card:hover,.catalog-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 50px rgba(0,30,60,.45),0 0 0 1px rgba(120,220,255,.18),0 0 30px rgba(56,189,248,.08)!important}
-.product-badge,.badge,.pill{background:rgba(56,189,248,.18)!important;color:#bff0ff!important;border:1px solid rgba(120,220,255,.2)}
-h1,h2,h3,.brand-name,.logo-text{color:#f0faff;text-shadow:0 4px 24px rgba(0,180,255,.12)}
-p,li,.muted,.product-desc,.meta{color:rgba(225,242,255,.82)}
-.filter{background:rgba(4,35,58,.55)!important;color:#dff4ff!important;border:1px solid rgba(130,220,255,.16)!important;backdrop-filter:blur(8px)}
-.filter:hover{background:rgba(20,80,120,.45)!important;border-color:rgba(140,230,255,.28)!important}
-.filter.is-active{background:linear-gradient(135deg,rgba(34,211,238,.35),rgba(14,122,196,.45))!important;color:#fff!important;border-color:rgba(140,230,255,.45)!important;box-shadow:0 0 20px rgba(56,189,248,.18)}
-.btn-primary,.btn.primary, .wa-float{box-shadow:0 10px 30px rgba(34,211,238,.2)}
-.section-kicker,.eyebrow{color:#7dd3fc!important}
+
+/* Base surfaces */
+section,.section,.section-alt,.hero,.catalog-embed,.prices,.why,.about,.location,.faq,.contact,.footer,footer,.site-footer{background:transparent!important;color:#e8f6ff}
+.topbar{background:rgba(2,22,38,.6)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(130,220,255,.1)!important;color:#dff4ff!important}
+.nav{background:rgba(3,24,42,.55)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(130,220,255,.1)!important}
+.nav a,.nav-links a,.menu a{color:#dff4ff!important}
+.nav a:hover,.nav-links a:hover{color:#fff!important}
+
+/* Cards / panels */
+.product-card,.price-card,.contact-card,.catalog-card,.step,.faq-item,.embed-panel,.trust-item,.why-card,.info-card,.location-card,.contact-form,.panel,.card,.catalog-item{
+  background:linear-gradient(160deg,rgba(8,52,82,.58),rgba(3,26,46,.72))!important;
+  border:1px solid rgba(140,230,255,.14)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(180,240,255,.08)!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#e8f6ff!important}
+.product-card:hover,.price-card:hover,.catalog-card:hover,.why-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,30,60,.4),0 0 0 1px rgba(120,220,255,.18),0 0 28px rgba(56,189,248,.07)!important}
+.product-media{background:linear-gradient(180deg,rgba(150,230,255,.06),rgba(2,20,35,.18))!important}
+.product-body,.product-info,.card-body{color:#e8f6ff!important}
+
+/* Text */
+h1,h2,h3,h4,.brand-name,.logo-text,.section-title,.product-title{color:#f2fbff!important;text-shadow:0 2px 20px rgba(0,160,255,.08)}
+p,li,span,small,label,.product-desc,.meta,.section-desc,.lead,.subtitle,.contact-item span,.contact-item p{color:rgba(225,242,255,.82)!important}
+.product-card p,.product-card .product-desc,.price-card p,.step p,.faq-item p,.catalog-card p,.why-card p{color:rgba(210,235,250,.78)!important}
+.section-kicker,.eyebrow,.kicker,.badge-label{color:#7dd3fc!important}
+strong,b{color:#f4fcff}
 a{color:#9fe7ff}
-.product-media{background:linear-gradient(180deg,rgba(120,220,255,.06),rgba(2,20,35,.2))!important}
-.search-wrap input,.search-input,#productSearch{background:rgba(3,28,48,.65)!important;color:#e8f6ff!important;border:1px solid rgba(130,220,255,.18)!important}
-.search-wrap input::placeholder,#productSearch::placeholder{color:rgba(180,220,240,.55)}
+a:hover{color:#fff}
+
+/* Buttons / filters */
+.btn,.btn-primary,.btn.secondary,.btn-secondary,button.btn,a.btn{border-radius:12px}
+.btn-primary,.btn.primary,.cta .btn,.hero .btn-primary{background:linear-gradient(135deg,#22d3ee,#0ea5e9)!important;color:#042033!important;border:0!important;box-shadow:0 10px 30px rgba(34,211,238,.22)!important;font-weight:700}
+.btn-primary:hover,.btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-secondary,.btn.secondary,.btn-outline{background:rgba(8,50,80,.45)!important;color:#e8f6ff!important;border:1px solid rgba(140,230,255,.22)!important}
+.filter{background:rgba(4,35,58,.5)!important;color:#dff4ff!important;border:1px solid rgba(130,220,255,.16)!important;backdrop-filter:blur(8px)}
+.filter:hover{background:rgba(20,80,120,.4)!important;border-color:rgba(140,230,255,.28)!important}
+.filter.is-active{background:linear-gradient(135deg,rgba(34,211,238,.32),rgba(14,122,196,.42))!important;color:#fff!important;border-color:rgba(140,230,255,.4)!important;box-shadow:0 0 18px rgba(56,189,248,.16)!important}
+
+/* Inputs */
+input,select,textarea,#productSearch{background:rgba(3,28,48,.6)!important;color:#e8f6ff!important;border:1px solid rgba(130,220,255,.18)!important}
+input::placeholder,textarea::placeholder,#productSearch::placeholder{color:rgba(180,220,240,.5)!important}
+
+/* Badges / chips */
+.product-badge,.badge,.pill,.tag,.chip{background:rgba(56,189,248,.16)!important;color:#c5f1ff!important;border:1px solid rgba(120,220,255,.18)!important}
+
+/* Misc */
+hr,.divider{border-color:rgba(130,220,255,.12)!important}
+.footer,.site-footer{border-top:1px solid rgba(130,220,255,.1)!important}
+.wa-float{box-shadow:0 10px 30px rgba(37,211,102,.25)!important}
+img{border-radius:inherit}
 @media (prefers-reduced-motion: reduce){.ocean-bubbles span,.ocean-rays{animation:none!important}}
