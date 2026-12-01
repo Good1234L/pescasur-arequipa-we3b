@@ -2260,3 +2260,12 @@ details.faq-item{background:linear-gradient(160deg,rgba(8,52,82,.5),rgba(3,26,46
 strong,b, .topbar strong,.hero strong,.stat strong,.stats strong{color:#f4fcff!important}
 .price-link,a.price-link,.card a:not(.btn):not(.btn-primary):not(.btn-secondary){color:#9fe7ff!important}
 .price-link:hover,a.price-link:hover{color:#fff!important}
+
+/* catalog cards fix */
+.catalog-card, a.catalog-card{background:linear-gradient(160deg,rgba(8,52,82,.58),rgba(3,26,46,.72))!important;color:#e8f6ff!important;border:1px solid rgba(140,230,255,.14)!important;box-shadow:0 10px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(180,240,255,.08)!important}
+.catalog-card h3,.catalog-card p,.catalog-card span,.catalog-card div{color:#e8f6ff!important}
+.catalog-card p{color:rgba(210,235,250,.78)!important}
+.catalog-tag{background:rgba(56,189,248,.16)!important;color:#c5f1ff!important;border:1px solid rgba(120,220,255,.18)!important}
+.catalog-icon{background:rgba(56,189,248,.12)!important;color:#fff!important}
+.catalog-arrow{color:#9fe7ff!important}
+.catalog-meta span{color:rgba(200,230,245,.75)!important}
