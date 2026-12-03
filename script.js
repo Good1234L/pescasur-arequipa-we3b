@@ -179,29 +179,14 @@
     });
   }
 
-  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && sections.length) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            link.classList.toggle(
-              "is-active",
-              link.getAttribute("href") === `#${entry.target.id}`
-            );
-          });
-        });
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-
-    sections.forEach((section) => navObserver.observe(section));
-  }
+  // Multi-page: active nav by current URL
+  const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('.nav a[href]').forEach((link) => {
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    const linkPath = href.split('#')[0].split('?')[0];
+    if (linkPath === path || (path === '' && linkPath === 'index.html')) link.classList.add('is-active');
+  });
 
   // Formulario de cotización -> WhatsApp
   const form = document.getElementById("whatsappForm");
