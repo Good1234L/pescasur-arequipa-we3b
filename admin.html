@@ -40,9 +40,36 @@
     .small{font-size:12px;color:rgba(255,255,255,.75)} #repoLabel{color:rgba(255,255,255,.75);font-size:12px}
     details{border:1px solid #e1ebf4;border-radius:12px;padding:10px 12px;background:#fbfdff}
     summary{cursor:pointer;font-weight:600;color:#2b4b63} details .hint{margin:8px 0 0}
+
+    /* Login gate */
+    body.locked{overflow:hidden}
+    .admin-gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 8%,#0b3c5d 0%,#071a2b 55%,#04101c 100%)}
+    .admin-gate[hidden]{display:none}
+    .gate-card{width:min(100%,400px);background:#fff;border-radius:22px;padding:30px 26px;box-shadow:0 26px 70px rgba(0,0,0,.42);text-align:center}
+    .gate-logo{width:76px;height:76px;border-radius:50%;object-fit:contain;margin-bottom:10px}
+    .gate-card h2{margin:0 0 6px;font-size:23px;color:#0b2a44}
+    .gate-card p{margin:0 0 16px;color:#5f7285;font-size:14px;line-height:1.45}
+    .gate-card input{text-align:center;font-size:16px;letter-spacing:.06em}
+    .gate-card .btn{width:100%;margin-top:12px}
+    .gate-msg{min-height:18px;margin:10px 0 0!important;font-size:13px;color:#dc2626;font-weight:600}
+    .gate-hint{margin-top:14px!important;font-size:11px!important;color:#8ea3b5!important}
+    .hero-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .logout{background:rgba(255,255,255,.06);color:#dff1ff;border:1px solid rgba(255,255,255,.28);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700}
+    .logout:hover{background:rgba(255,255,255,.14)}
   </style>
 </head>
-<body>
+<body class="locked">
+  <div class="admin-gate" id="adminGate">
+    <div class="gate-card">
+      <img src="assets/logo.png" alt="Pescasur" class="gate-logo">
+      <h2>Panel Pescasur</h2>
+      <p>Ingresa la contraseña para administrar el catálogo.</p>
+      <input id="gatePass" type="password" placeholder="Contraseña" autocomplete="current-password" aria-label="Contraseña">
+      <button class="btn" id="gateBtn" type="button">Entrar</button>
+      <p class="gate-msg" id="gateMsg"></p>
+      <p class="gate-hint">Acceso exclusivo de la tienda</p>
+    </div>
+  </div>
   <div class="hero">
     <div class="hero-inner">
       <div class="brand">
@@ -53,6 +80,7 @@
           <div id="repoLabel"></div>
         </div>
       </div>
+      <button class="logout" id="logout" type="button">Salir</button>
     </div>
   </div>
 
@@ -108,14 +136,14 @@
 
           <div class="divider"></div>
           <details>
-            <summary>Configuración de conexión (GitHub)</summary>
+            <summary>Configuración avanzada (solo instalación)</summary>
             <label>Token de GitHub (PAT)</label>
             <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
             <div class="row" style="margin-top:10px">
               <button class="btn-ghost" id="saveToken" type="button">Guardar token</button>
               <button class="btn-danger" id="clearToken" type="button">Borrar token</button>
             </div>
-            <div class="hint">El token se guarda solo en este navegador. Debe tener permiso <strong>Contents: Read and write</strong> para este repo.</div>
+            <div class="hint">Solo se configura una vez en este dispositivo. Si la tienda ya puede publicar, no toques nada. El token debe tener permiso <strong>Contents: Read and write</strong> en el repositorio.</div>
             <label>Owner</label><input id="owner" value="Good1234L">
             <label>Repositorio</label><input id="repo" value="pescasur-arequipa-we3b">
             <label>Rama</label><input id="branch" value="main">
@@ -143,6 +171,8 @@
 <script>
 const $=id=>document.getElementById(id);
 const CFG='pescasur_admin_cfg';
+const SESSION_KEY='pescasur_admin_session';
+const PASS_HASH='e1020309fdc3c5b473dc8dcda844a13e9d38ce4c826534a2517ad0ed74dbb4c5';
 const state={products:[], sha:null, path:'assets/productos.json'};
 
 function loadCfg(){ try{ return JSON.parse(localStorage.getItem(CFG)||'{}'); }catch{ return {}; } }
@@ -156,7 +186,7 @@ function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,
 
 async function gh(path, opts={}){
   const {token,owner,repo}=getCfg();
-  if(!token) throw new Error('Falta el token de GitHub. Ábrelo en Configuración de conexión.');
+  if(!token) throw new Error('Este dispositivo todavía no está vinculado. Abre “Configuración avanzada” y guarda la conexión una sola vez.');
   const url=`https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
   const r=await fetch(url,{...opts, headers:{'Authorization':`Bearer ${token}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28', ...(opts.headers||{})}});
   if(!r.ok){ const t=await r.text(); throw new Error(`GitHub ${r.status}: ${t.slice(0,200)}`); }
@@ -198,7 +228,7 @@ async function putFile(path, contentB64, message, sha){
 
 async function publish(){
   try{
-    const cfg=getCfg(); if(!cfg.token) throw new Error('Falta el token de GitHub. Ábrelo en Configuración de conexión.');
+    const cfg=getCfg(); if(!cfg.token) throw new Error('Este dispositivo todavía no está vinculado. Abre “Configuración avanzada” y guarda la conexión una sola vez.');
     const name=$('name').value.trim(); if(!name) throw new Error('Falta el nombre del producto.');
     const price=$('price').value.trim(); const desc=$('desc').value.trim();
     const category=$('category').value; const ambiente=$('ambiente').value;
@@ -250,12 +280,49 @@ $('clearToken').onclick=()=>{ localStorage.removeItem(CFG); $('token').value='';
 $('publish').onclick=publish;
 $('reload').onclick=()=>loadProducts().catch(e=>setStatus('Error: '+e.message));
 
+async function sha256Hex(text){
+  const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function unlockPanel(){
+  document.body.classList.remove('locked');
+  $('adminGate').hidden=true;
+  $('gatePass').value='';
+  loadProducts().catch(e=>setStatus('No se pudo cargar la lista: '+e.message));
+}
+async function tryLogin(){
+  const pass=$('gatePass').value;
+  if(!pass){ $('gateMsg').textContent='Escribe la contraseña.'; return; }
+  $('gateBtn').disabled=true;
+  try{
+    const h=await sha256Hex(pass);
+    if(h===PASS_HASH){
+      sessionStorage.setItem(SESSION_KEY,'1');
+      $('gateMsg').textContent='';
+      unlockPanel();
+    }else{
+      $('gateMsg').textContent='Contraseña incorrecta.';
+      $('gatePass').value='';
+      $('gatePass').focus();
+    }
+  }catch(e){ $('gateMsg').textContent='No se pudo validar. Recarga la página.'; }
+  finally{ $('gateBtn').disabled=false; }
+}
+
 (function init(){
   const c=loadCfg();
   if(c.owner) $('owner').value=c.owner; if(c.repo) $('repo').value=c.repo; if(c.branch) $('branch').value=c.branch;
   $('repoLabel').textContent=`${$('owner').value}/${$('repo').value} · rama ${$('branch').value}`;
-  if(c.token) setStatus('Token guardado. Listo para cargar o publicar productos.');
-  loadProducts().catch(e=>setStatus('No se pudo cargar la lista: '+e.message));
+  if(c.token) setStatus('Listo para cargar o publicar productos.');
+  $('gateBtn').onclick=tryLogin;
+  $('gatePass').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); tryLogin(); } });
+  $('logout').onclick=()=>{ sessionStorage.removeItem(SESSION_KEY); location.reload(); };
+  if(sessionStorage.getItem(SESSION_KEY)==='1'){
+    unlockPanel();
+  }else{
+    document.body.classList.add('locked');
+    $('gatePass').focus();
+  }
 })();
 </script>
 </body>
