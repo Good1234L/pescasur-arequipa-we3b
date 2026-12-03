@@ -2289,39 +2289,51 @@ strong,b, .topbar strong,.hero strong,.stat strong,.stats strong{color:#f4fcff!i
 a:not([class*="btn"]):not(.catalog-card):not(.wa-float):not([class*="float"]){color:#9fe7ff!important}
 a:not([class*="btn"]):not(.catalog-card):not(.wa-float):not([class*="float"]):hover{color:#ffffff!important}
 
-/* rounded navigation pills (no layout shift) */
+/* nav as separate windows */
 @media (min-width: 861px) {
   .nav {
+    gap: 5px !important;
     background: transparent !important;
     border-bottom: 0 !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
+  .nav > a:not(.btn) {
+    padding: 7px 9px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(160deg, rgba(10,55,85,.55), rgba(4,28,48,.65)) !important;
+    border: 1px solid rgba(140,230,255,.16) !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18), inset 0 1px 0 rgba(180,240,255,.08) !important;
+    color: #dff4ff !important;
+    font-size: .72rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .nav > a:not(.btn)::before,
+  .nav > a:not(.btn)::after { display: none !important; }
+  .nav > a:not(.btn):hover {
+    transform: translateY(-1px);
+    border-color: rgba(140,230,255,.32) !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,.24), 0 0 0 1px rgba(120,220,255,.12), inset 0 1px 0 rgba(180,240,255,.1) !important;
+    color: #fff !important;
+  }
+  .nav > a:not(.btn).is-active {
+    background: linear-gradient(135deg, rgba(34,211,238,.28), rgba(14,122,196,.38)) !important;
+    border-color: rgba(140,230,255,.42) !important;
+    box-shadow: 0 8px 24px rgba(34,211,238,.12), inset 0 1px 0 rgba(255,255,255,.12) !important;
+    color: #fff !important;
+  }
+  .nav .btn {
+    border-radius: 10px !important;
+    padding: 7px 10px !important;
+    font-size: .72rem !important;
+  }
 }
-.nav > a:not(.btn) {
-  position: relative;
-  z-index: 1;
-}
-.nav > a:not(.btn)::before {
-  content: "";
-  position: absolute;
-  inset: 3px -6px;
-  border-radius: 999px;
-  background: transparent;
-  transition: background .2s ease, box-shadow .2s ease;
-  z-index: -1;
-}
-.nav > a:not(.btn)::after {
-  display: none !important;
-}
-.nav > a:not(.btn):hover::before {
-  background: rgba(56,189,248,.12);
-}
-.nav > a:not(.btn).is-active::before {
-  background: linear-gradient(135deg, rgba(34,211,238,.26), rgba(14,122,196,.32));
-  box-shadow: inset 0 0 0 1px rgba(140,230,255,.28), 0 0 18px rgba(56,189,248,.14);
-}
-.nav .btn {
-  border-radius: 999px !important;
+@media (max-width: 860px) {
+  .nav > a:not(.btn) {
+    border-radius: 10px;
+  }
 }
